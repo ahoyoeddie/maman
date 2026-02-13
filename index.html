@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour ma Maman d'Amour ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --or: #f1c40f;
+            --blanc: #ffffff;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Poppins', sans-serif;
+            color: var(--blanc);
+            overflow-x: hidden;
+        }
+
+        /* --- FOND DYNAMIQUE FORCÉ --- */
+        #bg-dynamic {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            transition: all 1s ease;
+        }
+
+        /* --- OVERLAY ENVELOPPE --- */
+        #enveloppe-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #222; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope { font-size: 120px; cursor: pointer; filter: drop-shadow(0 0 20px var(--or)); animation: heartBeat 1.5s infinite; }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        /* --- CONTENU --- */
+        .main-content { display: none; opacity: 0; transition: opacity 1.5s; padding: 20px; text-align: center; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--or); margin-top: 10px; }
+        
+        /* --- CARTES VITRÉES --- */
+        .grid-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin: 40px 0; }
+        .card { width: 160px; height: 240px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .card.is-flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            border-radius: 20px; border: 2px solid var(--or);
+            display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box;
+        }
+        .card-front { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); font-size: 3rem; }
+        .card-back { background: var(--blanc); color: #000; transform: rotateY(180deg); font-weight: bold; font-size: 0.9rem; }
+
+        /* --- DÉCLARATION --- */
+        #typing-text {
+            font-family: 'Dancing Script', cursive; font-size: 1.8rem;
+            max-width: 600px; margin: 40px auto; min-height: 100px;
+            padding: 20px; border-radius: 15px; background: rgba(0,0,0,0.3);
+            border-left: 5px solid var(--or);
+        }
+
+        /* --- ANIMATIONS BISOU & PLUIE --- */
+        .big-kiss {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 180px; pointer-events: none; z-index: 2000;
+            animation: kissAnim 1s forwards;
+        }
+        @keyframes kissAnim {
+            0% { scale: 0; opacity: 0; } 50% { scale: 1.5; opacity: 1; } 100% { scale: 3; opacity: 0; }
+        }
+
+        .heart-rain { position: fixed; top: -50px; pointer-events: none; z-index: 999; animation: fall 3s linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        .kiss-btn {
+            background: var(--or); color: #000; border: none; padding: 15px 40px;
+            font-size: 1.3rem; border-radius: 50px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 0 20px var(--or); transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="enveloppe-overlay">
+        <div class="envelope" onclick="ouvrirSite()">✉️</div>
+        <p style="color: white; font-family: sans-serif;">Clique pour ouvrir ton cadeau...</p>
+    </div>
+
+    <div id="bg-dynamic"></div>
+
+    <div class="main-content" id="content">
+        <h2 id="greeting" style="letter-spacing: 3px; font-weight: 300; margin-top: 50px;"></h2>
+        <h1>Bonne Saint-Valentin, Maman !</h1>
+
+        <div class="grid-container">
+            <div class="card" onclick="interagirCarte(this)">
+                <div class="card-inner">
+                    <div class="card-front">🌹</div>
+                    <div class="card-back">Tu es la fleur qui ne fane jamais dans mon cœur.</div>
+                </div>
+            </div>
+            <div class="card" onclick="interagirCarte(this)">
+                <div class="card-inner">
+                    <div class="card-front">🌟</div>
+                    <div class="card-back">Merci d'éclairer ma vie chaque jour.</div>
+                </div>
+            </div>
+            <div class="card" onclick="interagirCarte(this)">
+                <div class="card-inner">
+                    <div class="card-front">💖</div>
+                    <div class="card-back">Mon amour pour toi est infini.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="typing-text"></div>
+
+        <div style="margin: 50px 0 100px 0;">
+            <button class="kiss-btn" onclick="envoyerGrosBisou()">M'envoyer un bisou 💋</button>
+            <p style="margin-top:20px; opacity: 0.8;">Bisous reçus : <span id="kiss-count" style="color: var(--or); font-weight: bold; font-size: 1.5rem;">0</span></p>
+        </div>
+
+        <audio id="bg-music" loop>
+            <source src="musique.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+
+        function ouvrirSite() {
+            document.getElementById('enveloppe-overlay').style.transform = 'translateY(-100%)';
+            setTimeout(() => {
+                document.getElementById('content').style.display = 'block';
+                setTimeout(() => document.getElementById('content').style.opacity = '1', 50);
+                music.play();
+                startTypewriter();
+            }, 800);
+        }
+
+        function interagirCarte(card) {
+            card.classList.toggle('is-flipped');
+            for(let i=0; i<15; i++) {
+                setTimeout(creerCoeur, i * 80);
+            }
+        }
+
+        function creerCoeur() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'heart-rain';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function envoyerGrosBisou() {
+            let count = document.getElementById('kiss-count');
+            count.innerText = parseInt(count.innerText) + 1;
+            const kiss = document.createElement('div');
+            kiss.innerHTML = '👄';
+            kiss.className = 'big-kiss';
+            document.body.appendChild(kiss);
+            music.play();
+            setTimeout(() => kiss.remove(), 1000);
+        }
+
+        // --- GESTION DES COULEURS FIXÉES ---
+        const hour = new Date().getHours();
+        const bg = document.getElementById('bg-dynamic');
+        const greeting = document.getElementById('greeting');
+
+        // Teste avec une heure manuelle ici pour vérifier (ex: const hour = 20;)
+        if (hour >= 6 && hour < 19) {
+            // JOUR : ROUGE PASSION ÉCLATANT
+            bg.style.background = "linear-gradient(135deg, #ff4757 0%, #8b0000 100%)";
+            greeting.innerText = "Bonjour ma petite Maman ☀️";
+        } else {
+            // NUIT : BLEU NUIT PROFOND
+            bg.style.background = "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)";
+            greeting.innerText = "Douce soirée Maman 🌙";
+        }
+
+        const text = "Maman, dans le jardin de ma vie, tu es la fleur qui ne fane jamais. Ce site est une petite fenêtre ouverte sur mon cœur pour te dire merci d'être toi. ❤️";
+        let index = 0;
+        function startTypewriter() {
+            if (index < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(startTypewriter, 50);
+            }
+        }
+    </script>
+</body>
+</html>
+</html>
